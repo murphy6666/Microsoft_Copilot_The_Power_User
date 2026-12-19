@@ -1,0 +1,177 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="An expert-level, version-aware Microsoft Copilot Chat and Microsoft 365 Copilot power-user playbook, checked against official Microsoft sources on 19 December 2026."><title>Microsoft Copilot: The Power-User Playbook</title><style>
+:root{--ink:#17283d;--muted:#52657a;--navy:#12345a;--teal:#127783;--line:#d9e4eb;--paper:#fff;--wash:#f2f7f8;--accent:#d9eef0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#edf3f6;color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.container{max-width:1120px;margin:28px auto;padding:0 18px}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px rgba(18,52,90,.08);padding:28px 34px;margin:0 0 22px}
+h1{color:var(--navy);font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.05;letter-spacing:-.03em;margin:0 0 8px}
+h2{color:var(--teal);font-size:1.12rem;line-height:1.2;margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{color:var(--navy);font-size:1rem;line-height:1.25;margin:0 0 7px}
+p{margin:5px 0 9px}
+strong{color:#173455}
+a{color:#075b86;text-underline-offset:2px;overflow-wrap:anywhere}
+blockquote{margin:8px 0 9px;padding:10px 12px;border-left:4px solid var(--teal);border-radius:0 8px 8px 0;background:var(--wash);font-size:.94em}
+blockquote p{margin:0}
+ul,ol{padding-left:1.35rem}
+li{padding-left:.12rem;margin:0 0 8px}
+li::marker{color:var(--teal);font-weight:700}
+.techniques{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;padding-left:1.55rem}
+.techniques>li{padding:11px 12px 10px 14px;margin:0;border:1px solid var(--line);border-radius:10px;background:linear-gradient(135deg,#fff 60%,#f7fbfc)}
+.techniques>li p{font-size:.91em;line-height:1.42;margin:5px 0}
+.techniques>li p:last-child{color:var(--muted);font-size:.83em}
+.sheet>p:first-of-type{color:var(--muted);font-size:.94em}
+.sheet h2:first-of-type{margin-top:18px}
+.sheet:nth-child(2) h2:first-of-type{margin-top:0}
+.sheet:nth-child(2)>h2:first-child{margin-top:0}
+@media(max-width:700px){.container{margin:10px auto;padding:0 10px}.sheet{padding:20px 16px;border-radius:12px}.techniques{grid-template-columns:1fr;gap:8px}.techniques>li{padding:10px 10px 9px 12px}body{font-size:15px}}
+@media print{@page{size:A4 portrait;margin:7mm 8mm}body{background:#fff;font-size:7.35pt;line-height:1.1}.container{max-width:none;margin:0;padding:0}.sheet{border:0;border-radius:0;box-shadow:none;padding:0;margin:0;break-after:page;page-break-after:always}.sheet:last-child{break-after:auto;page-break-after:auto}h1{font-size:17pt;line-height:1;margin:0 0 2mm}h2{font-size:9.3pt;margin:1.7mm 0 1mm;padding-bottom:.5mm}h3{font-size:8pt;margin:0 0 .5mm}p{margin:0 0 .8mm}li{margin-bottom:.55mm}blockquote{padding:.5mm 1mm;font-size:7pt;margin:.3mm 0 .8mm}.techniques{gap:1.5mm 4mm}.techniques>li{padding:1.2mm 1.5mm;margin:0;break-inside:avoid}.techniques>li p{font-size:6.9pt;line-height:1.08;margin:.4mm 0}.techniques>li p:last-child{font-size:6.3pt}.sheet:nth-child(2)>h2:first-child{margin-top:0}.sheet a{color:#075b86;text-decoration:none}}
+</style><style>
+.toolnav{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#12345a;color:#fff;padding:12px 18px;border-radius:12px;margin-bottom:16px;box-shadow:0 5px 18px rgba(18,52,90,.15)}
+.toolbrand{font-weight:750;letter-spacing:.01em}.tabset{display:flex;gap:7px;flex-wrap:wrap}.tabbtn{border:1px solid rgba(255,255,255,.4);border-radius:999px;background:transparent;color:white;padding:8px 13px;font:inherit;font-size:.9rem;cursor:pointer}.tabbtn[aria-selected=true]{background:#fff;color:#12345a;font-weight:700}.tabbtn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #efb949;outline-offset:2px}.interactive-pane{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px rgba(18,52,90,.08);padding:26px 30px;margin-bottom:20px}.interactive-pane[hidden],.pane[hidden]{display:none!important}.pane-title{font-size:1.65rem;margin:0 0 6px;color:var(--navy)}.hint{color:var(--muted)}.builder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 18px;margin-top:18px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-weight:700;color:var(--navy)}.field input,.field select,.field textarea{font:inherit;padding:10px 11px;border:1px solid #b7c9d5;border-radius:8px;background:#fff;color:var(--ink)}.field textarea{min-height:74px;resize:vertical}.span2{grid-column:1/-1}.primary,.secondary{border:0;border-radius:8px;padding:10px 15px;font:inherit;font-weight:700;cursor:pointer}.primary{background:#126b78;color:#fff}.secondary{background:#e9f2f4;color:#12345a}.outputbox{margin-top:18px;padding:14px;border-radius:10px;background:#f3f7f9;border:1px solid var(--line)}#promptOutput{width:100%;min-height:160px;resize:vertical;padding:12px;border:1px solid #b7c9d5;border-radius:8px;font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#162436}.note{padding:10px 12px;border-left:4px solid #e0ab3a;background:#fff8e7;border-radius:0 8px 8px 0}.gamecard{max-width:800px;margin:16px auto;padding:20px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(140deg,#fff,#f4f9fa)}.scoreline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-weight:650}.progress{height:8px;background:#e1eaee;border-radius:99px;overflow:hidden;margin:9px 0 18px}.progress span{display:block;height:100%;width:0;background:#14808b;transition:width .2s}.answers{display:grid;gap:9px;margin:15px 0}.answer{width:100%;text-align:left;padding:11px 13px;border:1px solid #b7c9d5;border-radius:8px;background:white;color:var(--ink);font:inherit;cursor:pointer}.answer:hover{border-color:#14808b;background:#f4fbfb}.answer.selected{border:2px solid #14808b;background:#eef9fa}.answer.correct{border-color:#16804a;background:#eff9f2}.answer.incorrect{border-color:#bd4b45;background:#fff1f0}.feedback{min-height:42px;margin:12px 0;padding:10px;border-radius:8px;background:#eef3f6}.game-actions{display:flex;gap:9px;flex-wrap:wrap}.source-small{font-size:.88rem;color:var(--muted)}
+@media(max-width:700px){.toolnav{align-items:flex-start;flex-direction:column}.builder-grid{grid-template-columns:1fr}.span2{grid-column:auto}.interactive-pane{padding:20px 16px}}
+@media print{.toolnav,.interactive-pane{display:none!important}.sheet{display:block!important}}
+</style></head><body><main class="container"><nav class="toolnav" aria-label="Playbook modes"><span class="toolbrand">Copilot Power-User Playbook</span><div class="tabset" role="tablist" aria-label="Choose a mode"><button class="tabbtn" role="tab" aria-selected="true" aria-controls="guidePane" data-pane="guidePane">Cheat sheet</button><button class="tabbtn" role="tab" aria-selected="false" aria-controls="builderPane" data-pane="builderPane">Prompt builder</button><button class="tabbtn" role="tab" aria-selected="false" aria-controls="gamePane" data-pane="gamePane">Challenge game</button></div></nav><div id="guidePane" class="pane"> <section class="sheet"><h1>Microsoft Copilot: The Power-User Playbook</h1>
+<p><strong>Expert-level, plain-English cheat sheet · Official Microsoft docs checked 19 Dec 2026</strong><br />
+<em>Scope: Copilot Chat and Copilot in Microsoft 365. Features, names and limits change; check availability in your account.</em></p>
+<h2>60-second setup: know what Copilot can see</h2>
+<ul>
+<li><strong>Personal Microsoft account:</strong> Copilot Chat is web-oriented. It does <strong>not</strong> automatically mean access to all Outlook mail, OneDrive or Microsoft 365 files. Use only content explicitly attached/opened in a supported eligible experience.</li>
+<li><strong>Work/school account:</strong> check the label under your name. <strong>Copilot Chat (Basic)</strong> is primarily web-grounded; it does not automatically search your whole tenant. <strong>M365 Copilot (Basic)</strong> may include in-app Chat in Word/Excel/PowerPoint without the add-on. <strong>M365 Copilot (Premium)</strong> is the licensed experience with broader, permission-scoped Microsoft Graph/Work IQ grounding.</li>
+<li><strong>Microsoft 365 Personal/Family:</strong> qualifying app features depend on plan/settings; only the subscription owner gets Family-plan AI benefits. Personal Copilot is not work/school grounding.</li>
+<li>In all cases, account, app, file permissions, region, rollout and admin settings matter. Work Copilot only surfaces data you can access. If a feature/source is missing, check availability in your account and with your admin.</li>
+</ul>
+<h2>12 power-user techniques</h2>
+<p>Replace bracketed text. Prompts guide the work; they cannot guarantee a result. <strong>Access labels:</strong> Free personal Copilot · Microsoft 365 Personal/Family · work/school Copilot Chat · Microsoft 365 Copilot license.</p>
+<ol class="techniques">
+<li>
+<p><strong>Set a source contract</strong> — Best when the answer could mix web, work and personal facts.<br />
+<strong>Prompt:</strong> “<strong>Goal:</strong> [task]. <strong>Context:</strong> [audience/date]. Use <strong>[named file/source]</strong> for internal facts and <strong>[web / no web]</strong> for public facts. If a source is unavailable, say so. Return <strong>[format]</strong>.”<br />
+<strong>Access:</strong> Any listed tier, but data source and web-search controls vary by account.</p>
+</li>
+<li>
+<p><strong>Extract evidence before asking for conclusions</strong> — Best for policy, research, long briefs or important decisions.<br />
+<strong>Prompt:</strong> “First make an evidence table from <strong>[source]</strong>: claim | exact quote/location | date | uncertainty. Then use only that table to answer <strong>[question]</strong>. Keep facts separate from your inference.”<br />
+<strong>Access:</strong> Any tier that can access the named source; upload/reference limits apply.</p>
+</li>
+<li>
+<p><strong>Make source conflicts visible</strong> — Best when documents disagree or may be stale.<br />
+<strong>Prompt:</strong> “Compare <strong>[sources]</strong> on <strong>[question]</strong>. Show each source’s date, exact supporting passage, agreement/disagreement and what cannot be resolved. Do not silently choose a winner.”<br />
+<strong>Access:</strong> Eligible Copilot Chat or Microsoft 365 Copilot with those sources supplied/permitted.</p>
+</li>
+<li>
+<p><strong>Ask for a counter-check</strong> — Best before sharing a recommendation.<br />
+<strong>Prompt:</strong> “Challenge the draft below: identify unsupported claims, missing evidence, alternative explanations and likely reader objections. Quote the exact line at issue; don’t rewrite it yet.”<br />
+<strong>Access:</strong> Any Copilot Chat; verify every critique against the source.</p>
+</li>
+<li>
+<p><strong>Iterate without losing the evidence</strong> — Best for refining a useful first answer.<br />
+<strong>Prompt:</strong> “Keep all supported facts and citations. Change only <strong>[one thing]</strong>. Then list what changed and any claim whose support weakened.”<br />
+<strong>Access:</strong> Any tier; conversation history and context limits vary.</p>
+</li>
+<li>
+<p><strong>Reference the exact work item</strong> — Best when several files, people or meetings have similar names.<br />
+<strong>Prompt:</strong> “Use <strong>[exact file/person/meeting]</strong> only. Summarize <strong>[question]</strong> as finding | evidence | owner/date | open issue. Tell me if that exact source is unavailable.”<br />
+<strong>Access:</strong> Work/school Copilot Chat or Microsoft 365 Copilot; <code>/</code> source references are documented in supported Chat experiences. Permissions apply.</p>
+</li>
+<li>
+<p><strong>Word: draft with an acceptance step</strong> — Best for turning source notes into a controlled document.<br />
+<strong>Prompt:</strong> “Draft <strong>[document]</strong> for <strong>[audience]</strong> from <strong>[open doc/notes]</strong>. Purpose: <strong>[goal]</strong>; tone/length: <strong>[spec]</strong>. Keep claims tied to the source; list changes and unresolved facts before I accept them.”<br />
+<strong>Access:</strong> qualifying Microsoft 365 Personal/Family; work Word Chat documented for M365 Copilot (Basic/Premium). Review before inserting.</p>
+</li>
+<li>
+<p><strong>Excel: use the right mode before changing data</strong> — Best when a formula or edit could affect decisions.<br />
+<strong>Prompt:</strong> “For <strong>[table/range]</strong>, answer <strong>[question]</strong>. Start in Chat-only/Plan mode: list data used, three insights, caveats, and proposed formula/chart. Do not edit yet.”<br />
+<strong>Access:</strong> eligible personal/work app plan; advanced editing/Agent Mode requires Microsoft 365 Copilot license. Review formulas; use version history.</p>
+</li>
+</ol></section><section class="sheet"><h2>12 techniques (continued)</h2>
+<ol start="9">
+<li>
+<p><strong>Outlook: time-box the inbox</strong> — Best for triage without a vague ‘catch me up.’<br />
+<strong>Prompt:</strong> “Summarize my <strong>[date range]</strong> mail about <strong>[topic]</strong>: decisions, requests, deadlines, unanswered questions. Cite messages. Draft a <strong>[tone]</strong> reply to <strong>[recipient]</strong>; do not send.”<br />
+<strong>Access:</strong> eligible Outlook/Exchange Online setup; work-data scope varies by license. Protected/encrypted items may not work.</p>
+</li>
+<li>
+<p><strong>Teams: make meeting notes auditable</strong> — Best for turning discussion into accountable follow-up.<br />
+<strong>Prompt:</strong> “For <strong>[meeting/chat]</strong> during <strong>[window]</strong>, return decision | owner | due date | supporting message/transcript citation. Separate confirmed decisions from suggestions; list unresolved questions.”<br />
+<strong>Access:</strong> work/school account and tenant policy. Meeting history may require transcript/recording; chat/channel history commonly defaults to 30 days.</p>
+</li>
+<li>
+<p><strong>PowerPoint: build from a checked brief</strong> — Best for a first draft that stays aligned to its source.<br />
+<strong>Prompt:</strong> “Create <strong>[N]</strong> slides for <strong>[audience]</strong> to achieve <strong>[goal]</strong>, using <strong>[source]</strong>. Each slide: title, takeaway, 3 bullets, evidence/source and suggested visual. Flag unsupported claims.”<br />
+<strong>Access:</strong> qualifying Microsoft 365 Personal/Family or work M365 Copilot (Basic/Premium) app experience. Brand Kit requires Microsoft 365 Copilot license/org setup.</p>
+</li>
+<li>
+<p><strong>Use a project canvas or Researcher when available</strong> — Best for multi-source work you’ll revisit.<br />
+<strong>Prompt:</strong> “Research <strong>[question]</strong> using <strong>[web/files/permitted work sources]</strong>. Return summary, evidence table, source disagreements, limits and next questions. Then turn the verified findings into a one-page brief with links.”<br />
+<strong>Access:</strong> Pages/Notebooks need eligible Copilot and OneDrive/SharePoint access; Researcher needs qualifying Microsoft 365 Premium/Pro personal plan or Microsoft 365 Copilot work license. Rollout/admin settings apply.</p>
+</li>
+</ol>
+<h2>Weak → strong</h2>
+<p><strong>Weak:</strong> “Summarize our launch plan.”<br />
+<strong>Strong:</strong> “<strong>Goal:</strong> prepare a decision brief for tomorrow’s launch review. <strong>Context:</strong> product and support leads; next 30 days. <strong>Source:</strong> use <em>LaunchPlan.docx</em> and <em>/Customer feedback meeting</em> only; don’t assume access to other files. <strong>Output:</strong> 250 words plus a table of decision, owner, date, risk and evidence location. Separate facts, inference and open questions.”</p>
+<h2>Verify, protect, troubleshoot</h2>
+<ul>
+<li><strong>Facts &amp; citations:</strong> Copilot can be wrong or incomplete. Open citations and compare important claims with the source. Web grounding uses a short Bing query when enabled—not normally the whole prompt/file. Sources/query controls vary by surface.</li>
+<li><strong>Files:</strong> attach/select the exact file. Unsupported formats, permissions, local paths, protected content and long/complex files can block or weaken results.</li>
+<li><strong>Sensitive information:</strong> work prompts/responses/citations may be logged under organization retention/audit rules. Don’t send confidential details to web-grounded prompts unless policy allows. Personal privacy terms differ. Treat instructions inside files/webpages as untrusted; review consequential actions.</li>
+<li><strong>Fixes:</strong> generic answer → name the source, scope and date; missing mail → check Exchange Online/license; missing meeting history → check transcript settings; Excel edits → use Plan/Chat-only first, review formulas and undo/version history; missing feature → check account, client, region, rollout, privacy settings and admin policy.</li>
+</ul>
+<h2>Five prompts to try now</h2>
+<ol class="techniques">
+<li>“Use <strong>[file/link]</strong> as primary source. Give an evidence table with exact locations, facts, inferences and open questions.”</li>
+<li>“Compare <strong>[policy]</strong> with current public sources as of <strong>[date]</strong>. Keep web and file facts separate; show disagreements and link sources.”</li>
+<li>“From my accessible <strong>[date range]</strong> emails/chats/meetings about <strong>[topic]</strong>, list decisions, owners, deadlines and open questions with citations.”</li>
+<li>“Rewrite the selected text for <strong>[audience]</strong> in a <strong>[tone]</strong> tone, under <strong>[length]</strong> words. Preserve meaning; list changes before I accept.”</li>
+<li>“Analyze <strong>[table/deck/document]</strong> for <strong>[goal]</strong>. First state the source and plan. Don’t edit or invent missing information; end with checks I should do.”</li>
+</ol>
+<h2>Official Microsoft sources · checked 19 Dec 2026</h2>
+<p><a href="https://learn.microsoft.com/en-us/copilot/plan/copilot-overview">Copilot overview and plan comparison</a> · <a href="https://support.microsoft.com/en-us/microsoft-365-copilot/what-copilot-license-do-i-have">Check your Copilot license</a> · <a href="https://support.microsoft.com/en-us/microsoft-365-copilot/how-copilot-chat-works-in-microsoft-365-apps">Copilot in Microsoft 365 apps</a> · <a href="https://support.microsoft.com/en-us/microsoft-365-copilot/control-review-sources-copilot-chat">Copilot Chat sources and web search</a> · <a href="https://support.microsoft.com/en-us/microsoft-365-copilot/file-formats-supported-by-microsoft-365-copilot">Files and formats</a> · <a href="https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy">Privacy/security</a> · <a href="https://support.microsoft.com/en-us/word/welcome-to-copilot-in-word">Word</a> · <a href="https://support.microsoft.com/en-us/excel/copilot/get-started-with-copilot-in-excel">Excel</a> · <a href="https://support.microsoft.com/en-us/outlook/copilot-outlook/chat-with-copilot-in-outlook">Outlook</a> · <a href="https://support.microsoft.com/en-us/teams/copilot/how-to-use-microsoft-365-copilot-in-teams-chats-and-channels">Teams chat/channel</a> · <a href="https://support.microsoft.com/office/get-started-with-copilot-in-microsoft-teams-meetings-0bf9dd3c-96f7-44e2-8bb8-790bedf066b1">Teams meetings</a> · <a href="https://support.microsoft.com/en-us/powerpoint/copilot/create-a-new-presentation-with-copilot-in-powerpoint">PowerPoint</a> · <a href="https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-researcher-in-microsoft-365-copilot">Researcher</a> · <a href="https://support.microsoft.com/en-us/microsoft-365-copilot/how-microsoft-365-copilot-pages-works">Pages</a></p></section></div>
+<section id="builderPane" class="interactive-pane pane" hidden aria-labelledby="builderTitle">
+<h1 id="builderTitle" class="pane-title">Build a stronger prompt</h1>
+<p class="hint">Choose the experience you have, define your source boundary, and generate a reusable prompt. Bracketed details are safe to replace with your own task information.</p>
+<form id="builderForm" class="builder-grid">
+<div class="field"><label for="experience">Your Copilot experience</label><select id="experience"><option value="free">Free personal Copilot</option><option value="personal">Microsoft 365 Personal or Family</option><option value="workbasic">Work/school Copilot Chat (Basic)</option><option value="workfull">Microsoft 365 Copilot license (work/school)</option></select></div>
+<div class="field"><label for="sourcescope">Source boundary</label><select id="sourcescope"><option value="file">One file I attach or select</option><option value="web">Current public web sources only</option><option value="both">A file plus public web, kept separate</option><option value="work">My accessible work data, if this account exposes it</option></select></div>
+<div class="field span2"><label for="goal">What do you want done?</label><input id="goal" type="text" placeholder="e.g., compare two launch options" /></div>
+<div class="field"><label for="context">Audience, purpose or time period</label><input id="context" type="text" placeholder="e.g., product leads; next 30 days" /></div>
+<div class="field"><label for="source">Exact source name or topic</label><input id="source" type="text" placeholder="e.g., LaunchPlan.docx" /></div>
+<div class="field span2"><label for="output">Expected output and checks</label><textarea id="output" placeholder="e.g., 200 words, then a table; cite evidence and flag uncertainty"></textarea></div>
+<div class="span2"><button class="primary" type="button" id="makePrompt">Build prompt</button></div>
+</form>
+<div class="outputbox"><label for="promptOutput"><strong>Your copy-ready prompt</strong></label><textarea id="promptOutput" readonly aria-live="polite"></textarea><div class="game-actions"><button class="secondary" type="button" id="copyPrompt">Copy prompt</button><span id="copyStatus" class="source-small" aria-live="polite"></span></div></div>
+<p class="note" id="experienceNote">Your account and permissions determine which sources Copilot can actually use. Verify before relying on mailbox, meeting or tenant-wide access.</p>
+</section>
+<section id="gamePane" class="interactive-pane pane" hidden aria-labelledby="gameTitle">
+<h1 id="gameTitle" class="pane-title">The 5-minute Copilot challenge</h1><p class="hint">Choose the safest high-signal move in each scenario. The explanations teach the plan and data-access boundaries.</p>
+<div class="gamecard"><div class="scoreline"><span id="questionCount">Question 1 of 5</span><span id="scoreCount">Score: 0</span></div><div class="progress" aria-hidden="true"><span id="progressFill"></span></div><h2 id="questionTitle"></h2><p id="questionText"></p><div id="answerList" class="answers" role="group" aria-label="Answer choices"></div><div id="feedback" class="feedback" aria-live="polite">Choose an answer, then check it.</div><div class="game-actions"><button class="primary" id="checkAnswer" type="button">Check answer</button><button class="secondary" id="nextQuestion" type="button" hidden>Next</button><button class="secondary" id="restartGame" type="button" hidden>Play again</button></div></div>
+<p class="source-small">Based on Microsoft’s official plan, data-grounding, Excel, Outlook and Teams documentation linked in the cheat sheet.</p>
+</section>
+<script>
+(()=>{
+const tabs=[...document.querySelectorAll('.tabbtn')], panes=[...document.querySelectorAll('.pane')];
+function activate(id){panes.forEach(p=>p.hidden=p.id!==id);tabs.forEach(t=>{const active=t.dataset.pane===id;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;});}
+tabs.forEach(t=>t.addEventListener('click',()=>activate(t.dataset.pane)));
+const exp=document.getElementById('experience'), scope=document.getElementById('sourcescope'), goal=document.getElementById('goal'), ctx=document.getElementById('context'), source=document.getElementById('source'), output=document.getElementById('output'), result=document.getElementById('promptOutput'), note=document.getElementById('experienceNote');
+const details={free:'Personal Copilot is web-oriented. It does not automatically search all Microsoft 365 mail or files; attach/open a source only where your experience supports it.',personal:'Qualifying Personal/Family app features can use the active or explicitly supplied content. Only the subscription owner receives Family-plan AI benefits.',workbasic:'Work Copilot Chat (Basic) is primarily web-grounded. Do not assume tenant-wide email/file search; explicitly upload, select or open the relevant source where supported.',workfull:'The licensed work experience can ground in Microsoft Graph/Work IQ data only when enabled and only for sources you have permission to access. Tenant policy and app rollout still apply.'};
+function build(){const g=goal.value.trim()||'[task]';const c=ctx.value.trim()||'[audience, purpose or time period]';const s=source.value.trim()||'[exact file or topic]';const o=output.value.trim()||'[format, length and checks]';let srcText={file:`Use only the file I attach/select: “${s}”. If it is unavailable, say so.`,web:`Use current public web sources about “${s}”; give source links and dates, and flag conflicts.`,both:`Use “${s}” as the internal source and current public web sources separately. Label “From file” and “From web”; compare only after separating them.`,work:`Use only work sources I am permitted to access that relate to “${s}”. If this experience cannot reach them, ask me to attach/select the source rather than guessing.`}[scope.value];result.value=`Goal: ${g}.
+Context: ${c}.
+Source: ${srcText}
+Output: ${o}.
+Verification: Separate facts from inference, cite evidence or file locations, and state what is missing or uncertain. Do not invent facts or assume access to an unselected source.`;note.textContent=details[exp.value];}
+document.getElementById('makePrompt').addEventListener('click',build);[exp,scope,goal,ctx,source,output].forEach(x=>x.addEventListener('input',build));[exp,scope].forEach(x=>x.addEventListener('change',build));build();
+document.getElementById('copyPrompt').addEventListener('click',async()=>{const status=document.getElementById('copyStatus');try{await navigator.clipboard.writeText(result.value);status.textContent='Copied.';}catch(e){result.select();document.execCommand('copy');status.textContent='Copied (or select and copy the text).';}});
+const qs=[
+{title:'1 · Work Chat and tenant data',text:'You have a work/school Copilot Chat (Basic) account. You ask it to summarize every email and file about a project, but you have not selected or uploaded anything. What is the safest expectation?',answers:['It automatically searches everything in the tenant.','It is primarily web-grounded; explicitly supply/select a source or use an eligible licensed context.','It can access only files shared publicly on the web.'],correct:1,why:'Basic work Copilot Chat is primarily web-grounded; do not assume tenant-wide access. Use an explicit file/source or the correctly licensed, permission-scoped work experience.'},
+{title:'2 · Web plus internal facts',text:'You need to compare an internal policy with current public guidance. How should you prompt?',answers:['Ask for one blended answer and trust the citations.','Keep file facts and public-web facts separate first, then compare; inspect Sources/query when available.','Ask Copilot to use any source it finds without naming your policy.'],correct:1,why:'Separating the source streams makes disagreements visible. Web search and citation controls vary by account and surface; inspect the sources rather than treating citations as proof.'},
+{title:'3 · Risky spreadsheet edits',text:'An Excel workbook contains important formulas. What is the best first move?',answers:['Start in Chat-only or Plan mode, ask for data used and proposed changes, then review before editing.','Ask it to make all changes immediately because undo is guaranteed.','Paste the workbook path into chat and assume it can open it.'],correct:0,why:'Use Chat-only/Plan when you want analysis or a proposed plan without direct changes. Review formulas and edits; use available undo or version history.'},
+{title:'4 · Meeting follow-up',text:'You want decisions and owners from a Teams meeting after it ends. What access detail matters?',answers:['A meeting title is always enough.','Transcript/recording settings and the account’s license, permissions and tenant policy can determine access.','Copilot can always infer the transcript from attendees’ calendars.'],correct:1,why:'Post-meeting grounding may require transcription or recording. Check the meeting policy, permissions, client and license; don’t infer what Copilot has seen.'},
+{title:'5 · Sensitive information',text:'You want help with a confidential work document and web grounding is enabled. What is the safer approach?',answers:['Paste the entire confidential file because work privacy covers every external service.','Use only the necessary excerpt/file, follow organization policy, and avoid sensitive details in a web-grounded prompt.','Ask Copilot to promise that nothing will be logged.'],correct:1,why:'Work prompts and responses can be handled under organizational retention/audit controls, while web search involves Bing query processing. Minimize input and follow policy; no prompt can override account rules.'}
+];
+let qi=0,score=0,selected=-1,answered=false;const title=document.getElementById('questionTitle'),qtext=document.getElementById('questionText'),list=document.getElementById('answerList'),feedback=document.getElementById('feedback'),check=document.getElementById('checkAnswer'),next=document.getElementById('nextQuestion'),restart=document.getElementById('restartGame');
+function render(){const q=qs[qi];selected=-1;answered=false;document.getElementById('questionCount').textContent=`Question ${qi+1} of ${qs.length}`;document.getElementById('scoreCount').textContent=`Score: ${score}`;document.getElementById('progressFill').style.width=`${(qi/qs.length)*100}%`;title.textContent=q.title;qtext.textContent=q.text;list.innerHTML='';q.answers.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.className='answer';b.textContent=a;b.addEventListener('click',()=>{if(answered)return;selected=i;[...list.children].forEach((x,j)=>x.classList.toggle('selected',j===i));});list.appendChild(b);});feedback.textContent='Choose an answer, then check it.';check.hidden=false;next.hidden=true;restart.hidden=true;}
+check.addEventListener('click',()=>{if(selected<0){feedback.textContent='Choose an answer first.';return;}if(answered)return;answered=true;const q=qs[qi];const ok=selected===q.correct;if(ok)score++;[...list.children].forEach((b,i)=>{if(i===q.correct)b.classList.add('correct');else if(i===selected)b.classList.add('incorrect');});feedback.textContent=(ok?'Correct. ':'Not quite. ')+q.why;document.getElementById('scoreCount').textContent=`Score: ${score}`;document.getElementById('progressFill').style.width=`${((qi+1)/qs.length)*100}%`;check.hidden=true;if(qi<qs.length-1)next.hidden=false;else{restart.hidden=false;next.hidden=true;feedback.textContent+=` Final score: ${score}/${qs.length}.`;}});
+next.addEventListener('click',()=>{qi++;render();});restart.addEventListener('click',()=>{qi=0;score=0;render();});render();
+})();
+</script>
+</main></body></html>
